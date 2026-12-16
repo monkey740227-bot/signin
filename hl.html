@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="分局簽到">
+<meta name="theme-color" content="#1f4e8c">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>常訓簽到（花蓮分局）</title>
+<style>
+html,body{margin:0;height:100%;background:#f4f6f9;font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;padding-top:env(safe-area-inset-top);box-sizing:border-box;background:#f4f6f9}
+.box{max-width:420px;margin:18vh auto 0;padding:24px;background:#fff;border:1px solid #d9dee5;border-radius:16px;text-align:center;color:#1b2430}
+.box h2{margin:0 0 8px;font-size:20px}.box p{color:#5b6573;font-size:15px;line-height:1.7;margin:6px 0}
+.tip{position:fixed;left:12px;right:12px;bottom:16px;background:#1b2430;color:#fff;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.6;z-index:9}
+.tip button{float:right;background:none;border:0;color:#9fc0ea;font-size:15px}
+</style>
+</head>
+<body>
+<script>
+// 金鑰從網址 ?d= 讀取（加到主畫面時會保留在網址裡），也記在本機當備援。
+var EXEC = 'https://script.google.com/macros/s/AKfycbzBdUP5WzgrMzkwPlMxCIEF3ZmtHWmiQqMlUOd1qUNu_2RaXZ8kZGf24PU5RQqk33c78Q/exec';
+var m = /[?#&]d=([0-9a-f]{20,})/.exec(location.search + location.hash);
+var key = m ? m[1] : '';
+try { if (key) localStorage.setItem('signin_key_hl', key); else key = localStorage.getItem('signin_key_hl') || ''; } catch (e) {}
+if (!key) {
+  document.write('<div class="box"><h2>此裝置尚未授權</h2><p>請用管理員提供的專屬網址開啟。</p></div>');
+} else {
+  var f = document.createElement('iframe');
+  f.src = EXEC + '?d=' + key;
+  f.allow = 'clipboard-write';
+  document.body.appendChild(f);
+  var standalone = window.navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+  var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (!standalone) {
+    var t = document.createElement('div'); t.className = 'tip';
+    t.innerHTML = '<button onclick="this.parentNode.remove()">關閉</button>' + (ios
+      ? '加到主畫面：點 Safari 的「分享」→「加入主畫面」，之後從桌面圖示開啟就是全螢幕。'
+      : '加到主畫面：點瀏覽器選單「⋮」→「加到主畫面」或「安裝應用程式」。');
+    document.body.appendChild(t);
+  }
+}
+</script>
+</body>
+</html>
